@@ -4,9 +4,10 @@
 
 ## 주소
 
-- 온라인 플랫폼(홈): https://wntm0065-netizen.github.io/hanlim-film-platform/
-- 실습실 사용 대장: https://wntm0065-netizen.github.io/hanlim-film-platform/lab/
-- 출석협조 신청: https://wntm0065-netizen.github.io/hanlim-film-platform/attendance/
+- 온라인 플랫폼(홈): https://hanlim-mp4.github.io/hanlim-film-platform/
+- 실습실 사용 대장: https://hanlim-mp4.github.io/hanlim-film-platform/lab/
+- 출석협조 신청: https://hanlim-mp4.github.io/hanlim-film-platform/attendance/
+- 저장소: https://github.com/hanlim-mp4/hanlim-film-platform
 
 ## 이용 안내
 
