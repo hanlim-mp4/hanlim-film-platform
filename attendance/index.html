@@ -407,14 +407,14 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
 #platform-gate[data-mode="loading"] .pg-locked{display:none !important;}
 #platform-gate[data-mode="locked"] .pg-loading{display:none !important;}
 #platform-gate .pg-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center;}
-#platform-gate .pg-loading-msg{margin:0;font-size:14px;font-weight:600;line-height:1.5;text-align:center;word-break:keep-all;white-space:normal;overflow-wrap:break-word;}
+#platform-gate .pg-loading-msg{margin:0;font-size:14px;font-weight:400;line-height:1.5;text-align:center;word-break:keep-all;white-space:normal;overflow-wrap:break-word;}
 #platform-gate .pg-dots{display:inline-block;white-space:nowrap;}
 #platform-gate .pg-dot{visibility:hidden;}
 #platform-gate .pg-dots[data-step="1"] .pg-dot:nth-child(-n+1),
 #platform-gate .pg-dots[data-step="2"] .pg-dot:nth-child(-n+2),
 #platform-gate .pg-dots[data-step="3"] .pg-dot:nth-child(-n+3){visibility:visible;}
 /* 영화 슬레이트(클래퍼보드) 아이콘: 왼쪽 경첩 축(0% 100%)을 중심으로 상단 클래퍼가 -26deg에서 0deg로 탁! 닫힌다 */
-#platform-gate .pg-slate{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(180deg,#232a33 0%,#11161c 100%);color:#fff;box-shadow:0 8px 20px -6px rgba(17,22,28,.35);}
+#platform-gate .pg-slate{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(180deg,#232a33 0%,#11161c 100%);color:#fff;box-shadow:0 8px 20px -6px rgba(17,22,28,.35);}
 #platform-gate .pg-slate svg{width:26px;height:26px;display:block;overflow:visible;}
 #platform-gate .pg-clapper{transform-box:fill-box;transform-origin:0% 100%;animation:pg-clapper 1.35s infinite both;}
 @keyframes pg-clapper{
@@ -1137,7 +1137,15 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
     '장비실 열쇠를 찾는 중',
     '갤러리에서 조명 설정을 찾는 중',
     '창문을 검은 도화지로 막는 중',
-    '예술처에 들어가기 위해 교복으로 갈아입는 중'
+    '예술처에 들어가기 위해 교복으로 갈아입는 중',
+    '일촬표 작성을 위해 날씨 확인 중',
+    '편집실 PC로 이상형 월드컵 하는 중',
+    '렌더 99%에서 멈춘 걸 지켜보는 중',
+    '어제 저장 안 한 파일의 명복을 비는 중',
+    '소품으로 쓴 컵라면을 몰래 먹는 중',
+    '붐 마이크가 화면에 안 걸리게 팔 올리는 중',
+    '컷 소리가 나기 전에 웃음을 참는 중',
+    'SD카드 포맷 여부를 세 번 확인하는 중'
   ];
   var GATE_LOCK_MSG = '온라인 플랫폼에서 로그인 후 이용해 주세요.';
   var SLATE_DOT_MS = 260;
