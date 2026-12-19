@@ -1,0 +1,25 @@
+{
+  "name": "영상제작과 온라인 플랫폼",
+  "short_name": "온라인 플랫폼",
+  "description": "한림연예예술고등학교 영상제작과 온라인 플랫폼",
+  "lang": "ko",
+  "start_url": "/hanlim-film-platform/",
+  "scope": "/hanlim-film-platform/",
+  "display": "standalone",
+  "background_color": "#F7F8F9",
+  "theme_color": "#F7F8F9",
+  "icons": [
+    {
+      "src": "/hanlim-film-platform/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/hanlim-film-platform/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
