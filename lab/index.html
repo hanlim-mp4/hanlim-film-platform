@@ -575,7 +575,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="calendar">예약 현황</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="apply">평일 신청</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="weekend">주말 신청</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="weekend">휴일 신청</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="leave">퇴실 기록</button>
   </nav>
 
@@ -594,7 +594,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     <div class="filter-row" id="type-filter" role="group" aria-label="요일 구분 필터">
       <button type="button" class="chip active" data-type="전체">전체</button>
       <button type="button" class="chip" data-type="평일">평일</button>
-      <button type="button" class="chip" data-type="주말">주말</button>
+      <button type="button" class="chip" data-type="휴일">휴일</button>
     </div>
 
     <div class="filter-row" id="room-filter" role="group" aria-label="실습실 필터">
@@ -637,7 +637,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
         <div class="fgroup">
           <label class="flabel" for="ap-date"><span class="idx">02</span><span>날짜</span></label>
           <input type="date" id="ap-date" class="inp">
-          <p class="hint">평일만 신청할 수 있습니다. 주말은 선택할 수 없습니다.</p>
+          <p class="hint">평일만 신청할 수 있습니다. 토요일, 일요일은 선택할 수 없습니다.</p>
           <p class="err-text" id="ap-date-err"></p>
         </div>
         <div class="fgroup">
@@ -732,7 +732,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     </form>
   </section>
 
-  <!-- 탭 3: 주말 신청 -->
+  <!-- 탭 3: 휴일 신청 -->
   <section id="panel-weekend" class="panel" role="tabpanel">
     <form id="weekend-form" novalidate autocomplete="off">
 
@@ -751,14 +751,14 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
           <input type="text" id="wk-room-other" class="inp" maxlength="30" placeholder="장소명 직접 입력">
           <p class="hint">학과와 사전에 상의한 후 추가로 허가된 장소만 사용할 수 있습니다.</p>
         </div>
-        <p class="hint">주말 실습실은 한림관만 사용 가능합니다.</p>
+        <p class="hint">휴일 실습실은 한림관만 사용 가능합니다.</p>
       </div>
 
       <div class="two-col">
         <div class="fgroup">
           <label class="flabel" for="wk-date"><span class="idx">02</span><span>날짜</span></label>
           <input type="date" id="wk-date" class="inp">
-          <p class="hint">토요일, 일요일만 신청할 수 있습니다. 매주 금요일 13:00 마감.</p>
+          <p class="hint">현재 토요일, 일요일만 신청할 수 있습니다. 매주 금요일 13:00 마감.</p>
           <p class="err-text" id="wk-date-err"></p>
         </div>
         <div class="fgroup">
@@ -820,8 +820,8 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
           </ol>
           <p class="rules-warn">위 수칙을 준수하지 않을 경우, 향후 실습실 사용 신청에 불이익이 발생할 수 있습니다.</p>
           <div class="unavail">
-            <p class="unavail-title">주말 실습실 이용 안내</p>
-            <div class="unavail-row"><b>사용 가능</b><span>한 스튜디오, 한 404, 1-10, 2-10, 3-10,<br>기타 (주말 실습실은 한림관만 사용 가능)</span></div>
+            <p class="unavail-title">휴일 실습실 이용 안내</p>
+            <div class="unavail-row"><b>사용 가능</b><span>한 스튜디오, 한 404, 1-10, 2-10, 3-10,<br>기타 (휴일 실습실은 한림관만 사용 가능)</span></div>
             <div class="unavail-row"><b>사용 시간</b><span>10:00 ~ 16:30까지만 가능</span></div>
             <div class="unavail-row"><b>신청 마감</b><span>매주 금요일 13:00</span></div>
           </div>
@@ -838,7 +838,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
         <div class="flabel"><span class="idx">10</span><span>서명</span></div>
         <p class="sign-notice"><span class="sign-notice-text">성명은 반드시 정자로 작성해 주시기 바랍니다.<br>부정확하게 작성할 경우 신청이 반려될 수 있습니다.</span></p>
         <div class="sign-box" id="wk-sign-box">
-          <canvas id="wk-sign-canvas" class="sign-canvas" aria-label="주말 신청 서명 패드"></canvas>
+          <canvas id="wk-sign-canvas" class="sign-canvas" aria-label="휴일 신청 서명 패드"></canvas>
           <span class="sign-watermark">여기에 서명해 주세요</span>
         </div>
         <div class="sign-actions">
@@ -849,7 +849,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
       </div>
 
       <div class="form-msg" id="wk-msg" role="alert"></div>
-      <button type="submit" id="wk-submit" class="btn-primary">주말 예약 신청하기</button>
+      <button type="submit" id="wk-submit" class="btn-primary">휴일 예약 신청하기</button>
     </form>
   </section>
 
@@ -1149,7 +1149,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     }
     return { cls: statusClass(st), label: statusLabel(st) };
   }
-  function kindLabel(kind) { return kind === 'weekend' ? '주말' : '평일'; }
+  function kindLabel(kind) { return kind === 'weekend' ? '휴일' : '평일'; }
   function kindClass(kind) { return kind === 'weekend' ? 'weekend' : 'weekday'; }
 
   /* 주말 신청 마감: 해당 주말의 금요일 13:00 KST (UTC 04:00) */
@@ -1230,7 +1230,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   }
   function passFilter(b) {
     if (state.filterType === '평일' && b.kind === 'weekend') return false;
-    if (state.filterType === '주말' && b.kind !== 'weekend') return false;
+    if (state.filterType === '휴일' && b.kind !== 'weekend') return false;
     if (state.filterRoom !== '전체' && b.room !== state.filterRoom) return false;
     return true;
   }
@@ -1353,7 +1353,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     var v = els.apDate.value;
     var msg = '';
     if (v) {
-      if (isWeekend(v)) msg = '주말은 신청할 수 없습니다. 평일을 선택해 주세요.';
+      if (isWeekend(v)) msg = '토요일, 일요일은 신청할 수 없습니다. 평일을 선택해 주세요.';
       else if (state.today && v < state.today) msg = '오늘 이전 날짜는 신청할 수 없습니다.';
     }
     formatMsg(els.apDateErr, msg);
@@ -1472,7 +1472,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     });
   }
 
-  /* ---------- 주말 신청 ---------- */
+  /* ---------- 휴일 신청 ---------- */
   function buildWeekendTimeOptions() {
     var opts = '<option value="">선택</option>';
     for (var m = 600; m <= 990; m += 10) {
@@ -1487,9 +1487,9 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     var v = els.wkDate.value;
     var msg = '';
     if (v) {
-      if (!isWeekend(v)) msg = '주말 신청은 토요일, 일요일에만 가능합니다. 평일은 평일 신청 탭을 이용해 주세요.';
+      if (!isWeekend(v)) msg = '휴일 신청은 현재 토요일, 일요일에만 가능합니다. 평일은 평일 신청 탭을 이용해 주세요.';
       else if (state.today && v < state.today) msg = '오늘 이전 날짜는 신청할 수 없습니다.';
-      else if (isWeekendClosed(v)) msg = '주말 실습실 신청은 해당 주말의 금요일 13:00에 마감되었습니다. 다음 주말 날짜로 신청해 주세요.';
+      else if (isWeekendClosed(v)) msg = '휴일 실습실 신청은 해당 주말의 금요일 13:00에 마감되었습니다. 다음 주말 날짜로 신청해 주세요.';
     }
     formatMsg(els.wkDateErr, msg);
     els.wkDate.classList.toggle('invalid', !!msg);
@@ -1518,7 +1518,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     applyAuthToForms();
   }
 
-  /* 주말 실습실: 기타를 고르면 장소명 직접 입력칸을 열고, 다른 곳을 고르면 입력칸을 숨긴다. */
+  /* 휴일 실습실: 기타를 고르면 장소명 직접 입력칸을 열고, 다른 곳을 고르면 입력칸을 숨긴다. */
   function updateWeekendRoomOther() {
     var checked = document.querySelector('input[name="wroom"]:checked');
     var isOther = !!checked && checked.value === '기타';
@@ -1577,7 +1577,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     }).then(function (res) {
       submittingWeekend = false;
       els.wkSubmit.disabled = false;
-      els.wkSubmit.textContent = '주말 예약 신청하기';
+      els.wkSubmit.textContent = '휴일 예약 신청하기';
       if (!res || !res.ok) {
         showMsg(els.wkMsg, (res && res.message) || '신청에 실패했습니다. 다시 시도해 주세요.');
         return;
@@ -1588,7 +1588,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     }).catch(function () {
       submittingWeekend = false;
       els.wkSubmit.disabled = false;
-      els.wkSubmit.textContent = '주말 예약 신청하기';
+      els.wkSubmit.textContent = '휴일 예약 신청하기';
       showMsg(els.wkMsg, '신청 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
     });
   }
@@ -1596,7 +1596,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   function showDoneModal(b) {
     var html =
       '<li><span>실습실</span><b>' + esc(b.room) + '</b></li>' +
-      '<li><span>구분</span><b>' + (b.kind === 'weekend' ? '주말' : '평일') + '</b></li>' +
+      '<li><span>구분</span><b>' + (b.kind === 'weekend' ? '휴일' : '평일') + '</b></li>' +
       '<li><span>날짜</span><b>' + esc(fmtDateSum(b.date)) + '</b></li>' +
       '<li><span>시간</span><b>' + esc(b.start) + ' ~ ' + esc(b.end) + '</b></li>' +
       '<li><span>이름</span><b>' + esc(b.name) + '</b></li>';
