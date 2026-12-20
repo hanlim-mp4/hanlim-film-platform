@@ -566,7 +566,7 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
           <span class="rules-badge">필독</span>
         </div>
         <ol class="rules-list">
-          <li><span class="rules-num">01</span><div class="rules-item"><p class="rules-k">신청 기한</p><p class="rules-p">활동일 최소 3일 전까지 신청해야 합니다.</p></div></li>
+          <li><span class="rules-num">01</span><div class="rules-item"><p class="rules-k">신청 기한</p><p class="rules-p">활동일 최소 3일 전까지 신청해야 합니다. (2026년도는 예외 적용)</p></div></li>
           <li><span class="rules-num">02</span><div class="rules-item"><p class="rules-k">출석 협조 인원이 5인 이상인 경우</p><p class="rules-p">일반교과의 경우 출석 협조가 불가능합니다.<br>전공교과 및 창체는 조율 가능합니다.<span class="rules-note">(다수의 인원이 빠지면 수업 진행이 어려워<br>남은 학생들은 자습을 할 수밖에 없습니다.<br>학생들의 학습권 보장을 위해 협조 부탁드립니다.)</span></p></div></li>
           <li><span class="rules-num">03</span><div class="rules-item"><p class="rules-k">교사가 동행하지 않는 경우</p><p class="rules-p">출석 협조가 불가능하며, 이 경우 촬영 자체도 불가능합니다.</p></div></li>
           <li><span class="rules-num">04</span><div class="rules-item"><p class="rules-k">방과후 수업의 경우</p><p class="rules-p">출연 학생이 방과후 수업이 있다면 담당 선생님과의 사전 상의가 반드시 필요합니다.</p></div></li>
@@ -655,8 +655,10 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
   function daysBetween(from, to) {
     return Math.round((Date.UTC(to.y, to.m - 1, to.d) - Date.UTC(from.y, from.m - 1, from.d)) / 86400000);
   }
+  function isCrMinDaysExempt(ymd) { return !!(ymd && ymd.y === 2026); }
   function crApplyDateMin() {
-    $('cr-date').min = ymdToIso(addDays(kstToday(), CR_MIN_DAYS));
+    var today = kstToday();
+    $('cr-date').min = ymdToIso(isCrMinDaysExempt(today) ? today : addDays(today, CR_MIN_DAYS));
   }
 
   var seq = 0;
@@ -841,7 +843,11 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
     var wd = $('cr-weekday');
     if (!d) { wd.textContent = '요일'; wd.classList.remove('on'); return; }
     wd.textContent = d.wd + '요일'; wd.classList.add('on');
-    if (daysBetween(kstToday(), d) < CR_MIN_DAYS) {
+    var diffDays = daysBetween(kstToday(), d);
+    if (diffDays < 0) {
+      $('cr-date').classList.add('invalid');
+      $('err-cr-date').textContent = '지난 날짜는 신청할 수 없습니다.';
+    } else if (!isCrMinDaysExempt(d) && diffDays < CR_MIN_DAYS) {
       $('cr-date').classList.add('invalid');
       $('err-cr-date').textContent = '출석협조 신청은 최소 3일 전까지 가능합니다.';
     } else {
@@ -890,7 +896,8 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
     var dateEl = $('cr-date');
     var d = parseIsoDate(dateEl.value);
     if (!d) { mark(dateEl); setError('err-cr-date', '날짜를 선택해 주세요.'); }
-    else if (daysBetween(kstToday(), d) < CR_MIN_DAYS) { mark(dateEl); setError('err-cr-date', '출석협조 신청은 최소 3일 전까지 가능합니다.'); }
+    else if (daysBetween(kstToday(), d) < 0) { mark(dateEl); setError('err-cr-date', '지난 날짜는 신청할 수 없습니다.'); }
+    else if (!isCrMinDaysExempt(d) && daysBetween(kstToday(), d) < CR_MIN_DAYS) { mark(dateEl); setError('err-cr-date', '출석협조 신청은 최소 3일 전까지 가능합니다.'); }
 
     if (!crPeriods.length) { mark(crPeriodsEl.querySelector('.pchip')); setError('err-cr-periods', '대상 교시를 하나 이상 선택해 주세요.'); }
 
