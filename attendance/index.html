@@ -505,19 +505,9 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
         </div>
 
         <div class="fgroup last">
-          <span class="flabel">담당 수업 및 교사명</span>
-          <div class="sub-row">
-            <div class="sub-col">
-              <label class="sub-lbl" for="cr-course">수업명</label>
-              <input class="inp" id="cr-course" type="text" maxlength="60" placeholder="단편영화제작" aria-describedby="err-cr-course">
-              <p class="err-text" id="err-cr-course"></p>
-            </div>
-            <div class="sub-col">
-              <label class="sub-lbl" for="cr-course-teacher">교사명</label>
-              <input class="inp" id="cr-course-teacher" type="text" maxlength="30" placeholder="주현아" aria-describedby="err-cr-course-teacher">
-              <p class="err-text" id="err-cr-course-teacher"></p>
-            </div>
-          </div>
+          <label class="flabel" for="cr-course-teacher">활동 지도 교사</label>
+          <input class="inp" id="cr-course-teacher" type="text" maxlength="30" placeholder="주현아" aria-describedby="err-cr-course-teacher">
+          <p class="err-text" id="err-cr-course-teacher"></p>
         </div>
       </section>
 
@@ -558,7 +548,7 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
 
       <div class="guide-box" id="guide-box">
         <span class="guide-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#11161c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.6v5.2"/><path d="M12 7.6h.01"/></svg></span>
-        <p>담당 수업 교사의 임장 지도가 필수로 이뤄져야 합니다.</p>
+        <p>활동 지도 교사의 임장 지도가 필수로 이뤄져야 합니다.</p>
       </div>
       <section class="rules" aria-labelledby="rules-title">
         <div class="rules-head">
@@ -614,7 +604,7 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var ERROR_IDS = [
     'err-cr-activity', 'err-cr-activity-content', 'err-cr-date', 'err-cr-periods',
-    'err-cr-course', 'err-cr-course-teacher', 'err-cr-students',
+    'err-cr-course-teacher', 'err-cr-students',
     'err-cr-applicant-id', 'err-cr-applicant-name', 'err-cr-note', 'err-cr-agree'
   ];
 
@@ -867,7 +857,6 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
 
   $('cr-activity').addEventListener('input', function () { this.classList.remove('invalid'); setError('err-cr-activity', ''); });
   $('cr-activity-content').addEventListener('input', function () { this.classList.remove('invalid'); setError('err-cr-activity-content', ''); });
-  $('cr-course').addEventListener('input', function () { this.classList.remove('invalid'); setError('err-cr-course', ''); });
   $('cr-course-teacher').addEventListener('input', function () { this.classList.remove('invalid'); setError('err-cr-course-teacher', ''); });
   $('cr-note').addEventListener('input', function () { this.classList.remove('invalid'); setError('err-cr-note', ''); });
 
@@ -901,13 +890,9 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
 
     if (!crPeriods.length) { mark(crPeriodsEl.querySelector('.pchip')); setError('err-cr-periods', '대상 교시를 하나 이상 선택해 주세요.'); }
 
-    var courseName = $('cr-course').value.trim();
-    if (!courseName) { mark($('cr-course')); setError('err-cr-course', '수업명을 입력해 주세요.'); }
-    else if (courseName.charAt(0) === '=') { mark($('cr-course')); setError('err-cr-course', '수업명은 = 기호로 시작할 수 없습니다.'); }
-
     var courseTeacher = $('cr-course-teacher').value.trim();
-    if (!courseTeacher) { mark($('cr-course-teacher')); setError('err-cr-course-teacher', '교사명을 입력해 주세요.'); }
-    else if (courseTeacher.charAt(0) === '=') { mark($('cr-course-teacher')); setError('err-cr-course-teacher', '교사명은 = 기호로 시작할 수 없습니다.'); }
+    if (!courseTeacher) { mark($('cr-course-teacher')); setError('err-cr-course-teacher', '활동 지도 교사를 입력해 주세요.'); }
+    else if (courseTeacher.charAt(0) === '=') { mark($('cr-course-teacher')); setError('err-cr-course-teacher', '활동 지도 교사는 = 기호로 시작할 수 없습니다.'); }
 
     var students = [];
     var seen = {};
@@ -995,7 +980,7 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
       activityContent: content,
       date: d.y + '-' + (d.m < 10 ? '0' + d.m : d.m) + '-' + (d.d < 10 ? '0' + d.d : d.d),
       periods: crPeriods.slice(),
-      courseName: courseName,
+      courseName: '',
       courseTeacher: courseTeacher,
       students: students,
       applicantStudentId: applicantStudentId,
@@ -1090,7 +1075,7 @@ input[type="date"].inp::-webkit-datetime-edit{text-align:center;padding:0;}
     var course = '';
     if (s.courseName && s.courseTeacher) course = s.courseName + ' (' + s.courseTeacher + ')';
     else course = s.courseName || s.courseTeacher || '';
-    if (course) addRow(rows, '담당 수업', course);
+    if (course) addRow(rows, s.courseName ? '담당 수업' : '활동 지도 교사', course);
     addRow(rows, '신청 학생', (s.studentCount || 0) + '명');
     if (s.applicantStudentId) addRow(rows, '신청자 학번', s.applicantStudentId);
     if (s.applicantName) addRow(rows, '신청자 이름', s.applicantName);
