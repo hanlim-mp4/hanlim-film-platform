@@ -7,6 +7,7 @@
 - 온라인 플랫폼(홈): https://hanlim-mp4.github.io/hanlim-film-platform/
 - 실습실 사용 대장: https://hanlim-mp4.github.io/hanlim-film-platform/lab/
 - 출석협조 신청: https://hanlim-mp4.github.io/hanlim-film-platform/attendance/
+- 출석협조 승인/반려 처리: https://hanlim-mp4.github.io/hanlim-film-platform/attendance/decision/
 - 저장소: https://github.com/hanlim-mp4/hanlim-film-platform
 
 ## 이용 안내
@@ -22,6 +23,7 @@
 - `index.html`: 온라인 플랫폼 홈
 - `lab/index.html`: 영상제작과 실습실 사용 대장
 - `attendance/index.html`: 영상제작과 출석협조 신청
+- `attendance/decision/index.html`: 출석협조 승인/반려 처리(승인 요청 메일의 버튼이 여는 페이지)
 - `manifest.json`, `icons/`: 홈 화면 아이콘(SCEANS 로고)
 - `.nojekyll`: GitHub Pages 정적 파일 그대로 제공
 - `.gitignore`: 서버 코드와 내부 패치 파일은 저장소에 올리지 않음
