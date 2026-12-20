@@ -439,6 +439,12 @@ input[type="time"].leave-time-inp::-webkit-date-and-time-value{width:100%;margin
 input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;padding:0;}
 .leave-done-box{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(17,22,28,.08);padding-top:12px;font-size:12px;font-weight:500;color:var(--ink);}
 .leave-done-box b{font-variant-numeric:tabular-nums;}
+.leave-cancel-row{display:flex;justify-content:flex-end;margin-top:10px;}
+.btn-cancel-res{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:32px;padding:2px 15px 0;border-radius:999px;font-size:10.5px;font-weight:500;letter-spacing:-.02em;color:#8a3b3b;
+  background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.32));border:1px solid rgba(138,59,59,.30);
+  box-shadow:inset 0 1.2px .5px rgba(255,255,255,.97),0 4px 10px -4px rgba(138,59,59,.14);}
+.btn-cancel-res:active{background:linear-gradient(180deg,rgba(138,59,59,.10),rgba(138,59,59,.05));}
+.btn-cancel-res:disabled{opacity:.5;}
 .loading-line{padding:18px 0;text-align:center;font-size:11.5px;font-weight:400;color:var(--muted);}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
 .card-head .card-title{margin:0;}
@@ -473,6 +479,13 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
 .sum-list span{font-size:11px;font-weight:400;color:var(--muted);flex:0 0 54px;}
 .sum-list b{font-size:12px;font-weight:500;text-align:right;letter-spacing:-.01em;color:var(--ink);}
 .modal-note{margin:0 0 16px;font-size:10.5px;font-weight:400;color:var(--muted);line-height:1.6;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.94);border-radius:14px;padding:12px 14px;}
+.modal-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;}
+.modal-actions .btn-line,.btn-danger{display:flex;align-items:center;justify-content:center;width:100%;height:46px;padding:2px 0 0;border-radius:999px;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:-.01em;line-height:1;cursor:pointer;}
+.btn-danger{color:#fff;border:1px solid rgba(255,255,255,.22);
+  background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),linear-gradient(155deg,#9a4646 0%,#8a3b3b 52%,#6f2e2e 100%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.20),inset 0 -2px 3px rgba(0,0,0,.30),0 10px 24px -8px rgba(138,59,59,.42);}
+.btn-danger:active{transform:scale(.985);opacity:.9;}
+.btn-danger:disabled{opacity:.5;cursor:default;}
 
 /* ---------- 푸터 ---------- */
 .foot{margin-top:26px;padding:20px 0 24px;text-align:center;border-top:1px solid rgba(17,22,28,.10);}
@@ -634,6 +647,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
             <span class="tilde">~</span>
             <select id="ap-end" class="inp" aria-label="종료 시간"></select>
           </div>
+          <p class="hint">수업시간에는 신청할 수 없습니다.</p>
           <p class="err-text" id="ap-time-err"></p>
         </div>
       </div>
@@ -893,6 +907,19 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   </div>
 </div>
 
+<div class="modal" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="modal-card">
+    <p class="modal-eyebrow">CANCEL</p>
+    <h3 id="cm-title">이 예약을 취소할까요?</h3>
+    <ul class="sum-list" id="cm-sum"></ul>
+    <p class="modal-note">취소한 예약은 되돌릴 수 없습니다.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-line" id="cm-back">돌아가기</button>
+      <button type="button" class="btn-danger" id="cm-confirm">취소 확정</button>
+    </div>
+  </div>
+</div>
+
 <script type="application/json" id="lab-auto-auth">{}</script>
 <script>
 (function () {
@@ -900,6 +927,13 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
 
   var ROOM_SHORT = { '한 404': '404', '한 스튜디오': '한스', '신 스튜디오': '신스', '신 편집실': '신편', '한 406': '406', '2-10': '2-10', '1-10': '1-10', '3-10': '3-10' };
   var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* 평일 실습실 신청 가능 시간 (07:00~20:30)과 정규 수업시간 차단 구간 (1~3교시 09:00~11:50, 4~6교시 12:40~15:30) */
+  var WEEKDAY_OPEN_MIN = 420;
+  var WEEKDAY_CLOSE_MIN = 1230;
+  var WEEKDAY_CLASS_BLOCKS = [[540, 710], [760, 930]];
+  var WEEKDAY_RANGE_MSG = '평일 실습실은 07:00부터 20:30까지만 신청할 수 있습니다.';
+  var WEEKDAY_CLASS_MSG = '정규 수업시간(09:00~11:50, 12:40~15:30)에는 신청할 수 없습니다.';
 
   /* 온라인 플랫폼이 세션토큰으로 열었을 때 doGet이 넣어 주는 자동 로그인 정보 { sid, name, token } */
   var AUTO_AUTH = null;
@@ -930,6 +964,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   var calReq = 0;
   var submitting = false;
   var submittingWeekend = false;
+  var cancelTargetIdx = -1;
 
   function $(id) { return document.getElementById(id); }
 
@@ -954,7 +989,8 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     lvLogout: $('lv-logout'), lvAccount: $('lv-account'), lvAccountName: $('lv-account-name'),
     lvMsg: $('lv-msg'), lvResults: $('lv-results'),
     doneModal: $('done-modal'), doneSum: $('done-sum'), doneClose: $('done-close'),
-    lbModal: $('leave-block-modal'), lbList: $('lb-list'), lbClose: $('lb-close')
+    lbModal: $('leave-block-modal'), lbList: $('lb-list'), lbClose: $('lb-close'),
+    cmModal: $('cancel-modal'), cmSum: $('cm-sum'), cmBack: $('cm-back'), cmConfirm: $('cm-confirm')
   };
 
   /* ---------- 서버 호출 ---------- */
@@ -1006,6 +1042,11 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   function srvVerifyToken(token) {
     return new Promise(function (resolve, reject) {
       google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).apiVerifySessionToken(token);
+    });
+  }
+  function srvCancelReservation(payload) {
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).cancelMyWeekdayReservation(payload);
     });
   }
 
@@ -1300,7 +1341,7 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
   /* ---------- 평일 신청 ---------- */
   function buildTimeOptions() {
     var opts = '<option value="">선택</option>';
-    for (var m = 360; m <= 1320; m += 10) {
+    for (var m = WEEKDAY_OPEN_MIN; m <= WEEKDAY_CLOSE_MIN; m += 10) {
       var t = pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
       opts += '<option value="' + t + '">' + t + '</option>';
     }
@@ -1320,10 +1361,21 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     return !msg;
   }
 
+  function weekdayTimeMessage(s, e) {
+    var sm = toMin(s), em = toMin(e);
+    if (isNaN(sm) || isNaN(em)) return '';
+    if (em <= sm) return '종료 시간은 시작 시간보다 늦어야 합니다.';
+    if (sm < WEEKDAY_OPEN_MIN || em > WEEKDAY_CLOSE_MIN) return WEEKDAY_RANGE_MSG;
+    for (var i = 0; i < WEEKDAY_CLASS_BLOCKS.length; i++) {
+      var b = WEEKDAY_CLASS_BLOCKS[i];
+      if (sm < b[1] && em > b[0]) return WEEKDAY_CLASS_MSG;
+    }
+    return '';
+  }
+
   function validateTimeField() {
     var s = els.apStart.value, e = els.apEnd.value;
-    var msg = '';
-    if (s && e && e <= s) msg = '종료 시간은 시작 시간보다 늦어야 합니다.';
+    var msg = (s && e) ? weekdayTimeMessage(s, e) : '';
     els.apTimeErr.textContent = msg;
     els.apEnd.classList.toggle('invalid', !!msg);
     return !msg;
@@ -1977,7 +2029,8 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
                 '<input type="time" id="lv-time-' + i + '" class="inp leave-time-inp" data-i="' + i + '" value="' + esc(kstNow().time) + '" aria-label="퇴실 시간">' +
                 '<button type="button" class="btn-primary btn-leave" data-i="' + i + '">저장</button>' +
               '</div>' +
-            '</div>') +
+            '</div>' +
+            '<div class="leave-cancel-row"><button type="button" class="btn-cancel-res" data-i="' + i + '">예약 취소</button></div>') +
         '</div>';
     }
     els.lvResults.innerHTML = html;
@@ -2024,6 +2077,64 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = '저장'; }
       showMsg(els.lvMsg, '퇴실 시간 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 평일 예약 취소 ---------- */
+  function openCancelModal(idx) {
+    var b = state.leaveResult[idx];
+    if (!b) return;
+    cancelTargetIdx = idx;
+    els.cmSum.innerHTML =
+      '<li><span>날짜</span><b>' + esc(fmtDateLong(b.date)) + '</b></li>' +
+      '<li><span>시간</span><b>' + esc(b.start) + ' ~ ' + esc(b.end) + '</b></li>' +
+      '<li><span>실습실</span><b>' + esc(b.room) + '</b></li>';
+    els.cmConfirm.disabled = false;
+    els.cmConfirm.textContent = '취소 확정';
+    els.cmModal.classList.add('show');
+  }
+
+  function closeCancelModal() {
+    cancelTargetIdx = -1;
+    els.cmModal.classList.remove('show');
+  }
+
+  function confirmCancelReservation() {
+    var idx = cancelTargetIdx;
+    var b = state.leaveResult[idx];
+    var auth = state.leaveAuth;
+    if (!b || !auth) { closeCancelModal(); return; }
+    hideMsg(els.lvMsg);
+    els.cmConfirm.disabled = true;
+    els.cmConfirm.textContent = '취소 중...';
+    var payload = auth.token
+      ? { token: auth.token, reservationId: b.id }
+      : { name: auth.name, pin: auth.pin, reservationId: b.id };
+    srvCancelReservation(payload).then(function (res) {
+      if (!res || !res.ok) {
+        els.cmConfirm.disabled = false;
+        els.cmConfirm.textContent = '취소 확정';
+        closeCancelModal();
+        showMsg(els.lvMsg, (res && res.message) || '예약을 취소하지 못했습니다.');
+        return;
+      }
+      closeCancelModal();
+      state.leaveResult = state.leaveResult.filter(function (x) { return x.id !== b.id; });
+      if (!state.leaveResult.length) {
+        els.lvResults.innerHTML = '<div class="empty-state">현재 퇴실 시간을 입력할 예약 건이 없습니다.</div>';
+      } else {
+        renderLeaveResults();
+      }
+      showMsg(els.lvMsg, '예약이 취소되었습니다.');
+      if (state.viewYear && state.viewMonth) {
+        var p = parseDateStr(b.date);
+        if (p.y === state.viewYear && p.m === state.viewMonth) loadCalendar(state.viewYear, state.viewMonth);
+      }
+    }).catch(function () {
+      els.cmConfirm.disabled = false;
+      els.cmConfirm.textContent = '취소 확정';
+      closeCancelModal();
+      showMsg(els.lvMsg, '예약 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
     });
   }
 
@@ -2122,10 +2233,21 @@ input[type="time"].leave-time-inp::-webkit-datetime-edit{text-align:center;paddi
     });
     els.lvLogout.addEventListener('click', logoutLeave);
     els.lvResults.addEventListener('click', function (e) {
+      var cancelBtn = e.target.closest('.btn-cancel-res');
+      if (cancelBtn) {
+        openCancelModal(Number(cancelBtn.getAttribute('data-i')));
+        return;
+      }
       var btn = e.target.closest('.btn-leave');
       if (!btn) return;
       var idx = Number(btn.getAttribute('data-i'));
       doRecordLeave(idx, btn);
+    });
+
+    els.cmBack.addEventListener('click', closeCancelModal);
+    els.cmConfirm.addEventListener('click', confirmCancelReservation);
+    els.cmModal.addEventListener('click', function (e) {
+      if (e.target === els.cmModal) closeCancelModal();
     });
 
     window.setInterval(function () {
