@@ -322,6 +322,7 @@ a.brand-chip:active{transform:scale(.985);opacity:.9;}
   var action = String(params.get('action') || '').trim().toLowerCase();
   var id = String(params.get('id') || '').trim();
   var token = String(params.get('token') || '').trim();
+  var by = String(params.get('by') || '').trim();
   var doneKey = (id && action) ? ('attendance_decision_done_v1:' + action + ':' + id) : '';
 
   function $(elId) { return document.getElementById(elId); }
@@ -545,7 +546,7 @@ a.brand-chip:active{transform:scale(.985);opacity:.9;}
       reasonErr.textContent = '';
       setSubmitBusy(true);
       showProcessing('reject');
-      callApi('rejectConfirm', [id, token, v]).then(function (res) {
+      callApi('rejectConfirm', [id, token, v, by]).then(function (res) {
         hideProcessing();
         var okDone = handleDecisionResponse(res, 'reject');
         if (!okDone) setSubmitBusy(false);
@@ -582,7 +583,7 @@ a.brand-chip:active{transform:scale(.985);opacity:.9;}
       $('card-title').textContent = '승인 처리';
       $('card-no').textContent = '01';
       showProcessing('approve');
-      callApi('approveDecision', [id, token]).then(function (res) {
+      callApi('approveDecision', [id, token, by]).then(function (res) {
         hideProcessing();
         handleDecisionResponse(res, 'approve');
       }).catch(function () {
