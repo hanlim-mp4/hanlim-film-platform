@@ -468,21 +468,6 @@ body.modal-open{overflow:hidden;}
   .modal-back,.sheet,.card,.auth-panel.active,.ticket-back,.ticket-sheet,.pass-badge,.live-dot,.menu-back,.menu-drawer,.menu-btn,.menu-drawer .panel,.c-profile,.c-chip{transition:none !important;animation:none !important;}
 }
 
-/* 실습실 사용 신청, 출석협조 신청으로 같은 창에서 이동할 때 잠깐 보여 주는 안내 */
-.nav-loading{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:0 24px;box-sizing:border-box;background:rgba(17,22,28,.30);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .18s ease;}
-.nav-loading.open{opacity:1;pointer-events:auto;}
-.nav-loading-card{display:flex;align-items:center;gap:10px;max-width:calc(100vw - 48px);padding:12px 16px;border-radius:999px;
-  background:linear-gradient(180deg,rgba(250,251,252,.94) 0%,rgba(233,236,240,.92) 100%);
-  -webkit-backdrop-filter:blur(26px) saturate(120%);backdrop-filter:blur(26px) saturate(120%);
-  border:1px solid rgba(255,255,255,.96);
-  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.99),inset 0 -2px 3px rgba(120,128,140,.20),0 18px 40px -10px rgba(35,42,52,.38);}
-.nav-loading-spin{flex:0 0 auto;width:14px;height:14px;border-radius:999px;border:1.6px solid rgba(17,22,28,.16);border-top-color:#11161c;animation:navSpin .8s linear infinite;}
-@keyframes navSpin{to{transform:rotate(360deg);}}
-.nav-loading-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:#11161c;transform:translateY(1px);}
-@media (prefers-reduced-motion:reduce){
-  .nav-loading,.nav-loading-spin{transition:none !important;animation:none !important;}
-}
-
 </style>
 </head>
 <body>
@@ -688,13 +673,6 @@ body.modal-open{overflow:hidden;}
   </div>
 </div>
 
-
-<div class="nav-loading" id="navLoading" role="status" aria-live="polite" aria-hidden="true">
-  <div class="nav-loading-card">
-    <span class="nav-loading-spin" aria-hidden="true"></span>
-    <span class="nav-loading-text" id="navLoadingText">이동 중</span>
-  </div>
-</div>
 
 <script type="application/json" id="portal-data">{"title":"영상제작과 온라인 플랫폼","categories":["시설 및 활동","방과후","과제 제출"],"services":[{"id":"lab","category":"시설 및 활동","title":"실습실 사용 신청","desc":"평일 및 휴일 실습실 예약","status":"active","url":"./lab/"},{"id":"attendance","category":"시설 및 활동","title":"출석협조 신청","desc":"행사 및 촬영 출석협조 의뢰","status":"active","url":"./attendance/"},{"id":"equipment","category":"시설 및 활동","title":"장비 대여 신청","desc":"촬영 및 음향 장비 대여","status":"soon","url":""},{"id":"joint-audition","category":"시설 및 활동","title":"연합오디션 신청","desc":"연합오디션 신청서 작성","status":"soon","url":""},{"id":"after-school-survey","category":"방과후","title":"방과후학교 만족도 조사","desc":"2학기 방과후학교 수업 설문","status":"active","url":"https://docs.google.com/forms/d/e/1FAIpQLSdR-5eTZilxFkxoAxKmAOhy10-oHS6jVaSCF5pWXOfsXUmBSQ/viewform"},{"id":"after-school-change","category":"방과후","title":"방과후학교 추가 및 취소 신청","desc":"방과후학교 수강 변경 신청","status":"soon","url":""},{"id":"learning-essay","category":"과제 제출","title":"학습소감문 제출","desc":"수업 및 행사 소감문 제출","status":"soon","url":""},{"id":"major-assignment","category":"과제 제출","title":"전공과목 과제 제출","desc":"전공과목별 과제 파일 제출","status":"soon","url":""},{"id":"presentation","category":"과제 제출","title":"수행평가 발표자료 제출","desc":"수행평가 발표자료 등록","status":"soon","url":""}]}</script>
 <script>
@@ -996,27 +974,9 @@ body.modal-open{overflow:hidden;}
   /* 로그인 상태에서 실습실 사용 신청, 출석협조 신청을 누르면 토큰을 붙인 주소로 같은 창에서 이동한다.
      href에 이미 토큰이 붙어 있으면 기본 링크 이동에 맡기고 false를 돌려준다. */
   var tokenNavBusy = false;
-  function tokenNavLoading(show, title) {
-    var el = $('navLoading');
-    if (!el) return;
-    if (show) {
-      var tx = $('navLoadingText');
-      if (tx) {
-        var last = title ? title.charCodeAt(title.length - 1) : 0;
-        var hasBatchim = (last >= 0xAC00 && last <= 0xD7A3) && ((last - 0xAC00) % 28) !== 0;
-        tx.textContent = title ? title + (hasBatchim ? '으로 이동 중' : '로 이동 중') : '이동 중';
-      }
-      el.classList.add('open');
-      el.setAttribute('aria-hidden', 'false');
-    } else {
-      el.classList.remove('open');
-      el.setAttribute('aria-hidden', 'true');
-    }
-  }
   window.addEventListener('pageshow', function (ev) {
     if (!ev.persisted) return;
     tokenNavBusy = false;
-    tokenNavLoading(false);
   });
   function openWithSessionToken(ev, link) {
     var id = link.getAttribute('data-id') || '';
@@ -1031,7 +991,6 @@ body.modal-open{overflow:hidden;}
     if (tokenNavBusy) return true;
     tokenNavBusy = true;
     closeMenu(false);
-    tokenNavLoading(true, s.title);
     fetchSessionToken(id, function (tk) {
       var target = tk ? withTokenUrl(absUrl, tk) : absUrl;
       tokenNavBusy = false;
